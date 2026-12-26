@@ -17,5 +17,5 @@ jobs:
   wclap:
     uses: plugin-circuit-external/circuit-forge/.github/workflows/port.yml@main
     with:
-      name: glitchfest simple-sine
+      name: glitchfest simple-sine xenon
       release: ${{ inputs.release == true }}
