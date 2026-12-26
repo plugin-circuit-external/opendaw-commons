@@ -185,7 +185,7 @@ struct Glitchfest {
     uint32_t random;
     uint32_t gui_width, gui_height;
     OutEvent out_events[OUT_EVENTS];
-    uint32_t out_read, out_write;
+    std::atomic<uint32_t> out_read, out_write; // the page writes on the main thread, process reads
 };
 
 static const char *features[] = {
@@ -208,7 +208,7 @@ static const clap_plugin_descriptor_t descriptor = {
 
 static Glitchfest *glitchfest_of(const clap_plugin_t *plugin) {return static_cast<Glitchfest *>(plugin->plugin_data);}
 
-static double clamp(double value, double min, double max) {return value < min ? min : value > max ? max : value;}
+static double clamp(double value, double min, double max) {return !(value >= min) ? min : value > max ? max : value;} // not a number: min
 
 static double clamp_value(clap_id id, double value) {
     const ParamDef &def = DEFS[id];
@@ -961,6 +961,7 @@ static bool state_load(const clap_plugin_t *plugin, const clap_istream_t *stream
             store_row(glitchfest, pattern, row, source.blocks, source.count);
         }
     }
+    if (glitchfest->host_params != nullptr) {glitchfest->host_params->rescan(glitchfest->host, CLAP_PARAM_RESCAN_VALUES);}
     return true;
 }
 

@@ -235,7 +235,7 @@ struct Xenon {
     float live[PARAM_COUNT];
     uint32_t gui_width, gui_height;
     OutEvent out_events[OUT_EVENTS];
-    uint32_t out_read, out_write;
+    std::atomic<uint32_t> out_read, out_write; // the page writes on the main thread, process reads
     uint8_t *status;
 };
 
@@ -259,7 +259,7 @@ static const clap_plugin_descriptor_t descriptor = {
 
 static Xenon *xenon_of(const clap_plugin_t *plugin) {return static_cast<Xenon *>(plugin->plugin_data);}
 
-static double clamp(double value, double min, double max) {return value < min ? min : value > max ? max : value;}
+static double clamp(double value, double min, double max) {return !(value >= min) ? min : value > max ? max : value;} // not a number: min
 
 static double normalize(clap_id id, double value) {
     const ParamDef &def = DEFS[id];
@@ -1250,6 +1250,7 @@ static bool state_load(const clap_plugin_t *plugin, const clap_istream_t *stream
         }
     }
     xenon->mod_generation++;
+    if (xenon->host_params != nullptr) {xenon->host_params->rescan(xenon->host, CLAP_PARAM_RESCAN_VALUES);}
     uint32_t name_length = 0, frames = 0;
     double rate = 0.0;
     char name[NAME_CAPACITY];
@@ -1269,7 +1270,7 @@ static bool state_load(const clap_plugin_t *plugin, const clap_istream_t *stream
     }
     xenon->embedded = frames > 0; // kept in the state until the host has a sample of its own
     if (frames == 0) {return xenon->latest == nullptr || clear_sample(xenon);}
-    if (rate < 1000.0 || rate > 384000.0 || frames > MAX_SECONDS * rate) {return false;}
+    if (!(rate >= 1000.0 && rate <= 384000.0) || frames > MAX_SECONDS * rate) {return false;}
     Sample *sample = sample_create(frames, rate, name, name_length);
     if (sample == nullptr) {return false;}
     int16_t chunk[4096];
@@ -1405,7 +1406,7 @@ static bool sample_begin(Xenon *xenon, const uint8_t *bytes, uint32_t size) {
     std::memcpy(&frames, bytes + 4, 4);
     std::memcpy(&rate, bytes + 8, 8);
     std::memcpy(&name_length, bytes + 16, 4);
-    if (rate < 1000.0 || rate > 384000.0 || frames == 0 || frames > MAX_SECONDS * rate || size < 20 + name_length) {return false;}
+    if (!(rate >= 1000.0 && rate <= 384000.0) || frames == 0 || frames > MAX_SECONDS * rate || size < 20 + name_length) {return false;}
     sample_free(xenon->uploading);
     xenon->uploading = sample_create(frames, rate, reinterpret_cast<const char *>(bytes + 20), name_length);
     return xenon->uploading != nullptr;

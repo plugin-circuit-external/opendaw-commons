@@ -1,0 +1,28 @@
+title = "openDAW Commons"
+description = "Plugins from the openDAW Commons"
+authors = ["André Michelle"]
+license = "CC0-1.0"
+
+[upstream]
+repository = "https://github.com/andremichelle/opendaw-commons"
+commit = "7ae8a940c77f694cd90e5e0e8b8eddae3c88edcc"
+changes = "Built with threads for hosts that run the audio on a thread of its own. The host learns the new values after loading a state."
+
+[bundle.glitchfest]
+title = "Glitchfest"
+description = "A glitch effect on the project's transport: twelve effect rows, blocks drawn in four patterns, a pattern sequence"
+license = "MIT"
+homepage = "https://github.com/andremichelle/opendaw-commons/tree/main/wclaps/glitchfest"
+notice = "Glitchfest is under the MIT licence (wclaps/glitchfest/meta.json), see LICENSE-MIT.txt. LICENSE is the CC0 of the repository it is from."
+
+[bundle.simple-sine]
+title = "Simple Sine"
+description = "A polyphonic sine synth with a gain parameter"
+homepage = "https://github.com/andremichelle/opendaw-commons/tree/main/wclaps/simple-sine"
+
+[bundle.xenon]
+title = "Xenon"
+description = "A granular synthesizer around a glowing waveform, its grains placed in 3D"
+license = "MIT"
+homepage = "https://github.com/andremichelle/opendaw-commons/tree/main/wclaps/xenon"
+notice = "Xenon is under the MIT licence (wclaps/xenon/meta.json), see LICENSE-MIT.txt. LICENSE is the CC0 of the repository it is from."
