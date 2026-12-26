@@ -19,6 +19,7 @@ so are the saved states.
 - Both tell the host the new values after loading a state, and a value in a state that is not a number becomes the parameter's minimum. A sample rate
   that is not a number is refused.
 - Glitchfest takes an input sample that is not a number as silence. Before, a single one stayed in its history.
+- Xenon: the editor's status could read the length of a sample that was just freed, when a new one came in. The two pointers now change in the safe order.
 - Xenon's page is transparent and made for openDAW's dark device panel. In a window it has that panel's colour behind it, or its light text
   would stand on white. The panel now loads `/index.html?panel` and stays transparent.
 
@@ -30,4 +31,6 @@ so are the saved states.
 - Simple Sine has no editor and doesn't save its gain with the project, as the original. It says it understands MIDI but
   only plays CLAP notes.
 - A state of Xenon that ends too early is refused, but the parameters before its end are already loaded.
-- A reset by the host clears Glitchfest's 20 s of history on the audio thread, about 8 MB at 48 kHz.
+- A reset by the host clears Glitchfest's buffers (20 s of history, 4 s for Throw) on the audio thread: about 9 MB at 48 kHz, 37 MB at 192 kHz. The
+  original does the same. How long that takes was not measured.
+- Not tested: in a DAW and in openDAW.

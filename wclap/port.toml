@@ -6,7 +6,7 @@ license = "CC0-1.0"
 [upstream]
 repository = "https://github.com/andremichelle/opendaw-commons"
 commit = "7ae8a940c77f694cd90e5e0e8b8eddae3c88edcc"
-changes = "Built with threads for hosts that run the audio on a thread of its own. The host learns the new values after loading a state."
+changes = "Built with threads for hosts that run the audio on a thread of its own."
 
 [bundle.glitchfest]
 title = "Glitchfest"
@@ -14,6 +14,11 @@ description = "A glitch effect on the project's transport: twelve effect rows, b
 license = "MIT"
 homepage = "https://github.com/andremichelle/opendaw-commons/tree/main/wclaps/glitchfest"
 notice = "Glitchfest is under the MIT licence (wclaps/glitchfest/meta.json), see LICENSE-MIT.txt. LICENSE is the CC0 of the repository it is from."
+
+[bundle.glitchfest.upstream]
+repository = "https://github.com/andremichelle/opendaw-commons"
+commit = "7ae8a940c77f694cd90e5e0e8b8eddae3c88edcc"
+changes = "Built with threads for hosts that run the audio on a thread of its own. The host learns the new values after loading a state. A value in a state that is not a number becomes the parameter's minimum. An input sample that is not a number counts as silence."
 
 [bundle.simple-sine]
 title = "Simple Sine"
@@ -27,3 +32,8 @@ description = "A granular synthesizer around a glowing waveform, its grains plac
 license = "MIT"
 homepage = "https://github.com/andremichelle/opendaw-commons/tree/main/wclaps/xenon"
 notice = "Xenon is under the MIT licence (wclaps/xenon/meta.json), see LICENSE-MIT.txt. LICENSE is the CC0 of the repository it is from."
+
+[bundle.xenon.upstream]
+repository = "https://github.com/andremichelle/opendaw-commons"
+commit = "7ae8a940c77f694cd90e5e0e8b8eddae3c88edcc"
+changes = "Built with threads for hosts that run the audio on a thread of its own. The host learns the new values after loading a state. A value in a state that is not a number becomes the parameter's minimum, a sample rate that is not a number is refused. The window has a dark background, openDAW's device panel has its own address and stays transparent."

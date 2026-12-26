@@ -214,7 +214,7 @@ struct Xenon {
     Voice voices[MAX_VOICES];
     Grain grains[GRAIN_POOL];
     Room room;
-    Sample *current;
+    std::atomic<Sample *> current; // the audio thread's, the editor's status reads it
     std::atomic<Sample *> pending;
     std::atomic<Sample *> retired;
     Sample *latest;
@@ -369,8 +369,9 @@ static void swap_sample(Xenon *xenon) {
     if (xenon->pending.load() == nullptr || xenon->retired.load() != nullptr) {return;}
     Sample *next = xenon->pending.exchange(nullptr);
     if (next == nullptr) {return;}
-    xenon->retired.store(xenon->current);
-    xenon->current = next;
+    // in this order: the main thread frees what it finds in retired, and only then reads current
+    Sample *previous = xenon->current.exchange(next);
+    xenon->retired.store(previous);
     for (Grain &grain: xenon->grains) {grain.active = false;}
 }
 
@@ -901,8 +902,9 @@ static void render_block(Xenon *xenon, float *left, float *right, uint32_t frame
         adsr_step(voice.mod, xenon->values[P_ENV2_ATTACK] / frames, xenon->values[P_ENV2_DECAY] / frames,
                   xenon->values[P_ENV2_SUSTAIN], xenon->values[P_ENV2_RELEASE] / frames, rate);
         voice.note += (voice.target - voice.note) * glide;
-        if (xenon->current != nullptr && xenon->current->frames > 0) {
-            voice.scan += xenon->values[P_SCAN] * frames * xenon->current->rate / rate / xenon->current->frames;
+        const Sample *sample = xenon->current;
+        if (sample != nullptr && sample->frames > 0) {
+            voice.scan += xenon->values[P_SCAN] * frames * sample->rate / rate / sample->frames;
             voice.scan -= std::floor(voice.scan);
         }
         if (voice.amp.stage == Adsr::IDLE) {
