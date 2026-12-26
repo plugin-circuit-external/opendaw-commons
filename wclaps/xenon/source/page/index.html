@@ -45,6 +45,8 @@
     <input type="file" accept="audio/*">
 </div>
 <script>
+    // the device panel shines through, a window has nothing behind the page
+    if (location.search !== "?panel") {document.documentElement.style.background = "hsl(197, 14%, 12%)"}
     // message types, see plugin/xenon.cpp
     const PAGE_POLL = 1, PAGE_PARAM_BEGIN = 2, PAGE_PARAM_SET = 3, PAGE_PARAM_END = 4, PAGE_MOD_SET = 5,
         PAGE_SAMPLE_BEGIN = 6, PAGE_HOVER = 7, PAGE_SAMPLE_CHUNK = 8, PAGE_SAMPLE_COMMIT = 9, PAGE_SAMPLE_CLEAR = 10,

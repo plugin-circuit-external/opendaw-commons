@@ -22,6 +22,7 @@ homepage = "https://github.com/andremichelle/opendaw-commons/tree/main/wclaps/si
 
 [bundle.xenon]
 title = "Xenon"
+check_state = "wclap/xenon-check-state.bin"    # a sawtooth as the sample, Xenon is silent without one
 description = "A granular synthesizer around a glowing waveform, its grains placed in 3D"
 license = "MIT"
 homepage = "https://github.com/andremichelle/opendaw-commons/tree/main/wclaps/xenon"

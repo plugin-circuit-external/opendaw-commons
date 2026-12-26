@@ -1588,7 +1588,15 @@ static bool panel_get_width(const clap_plugin_t *plugin, uint32_t height, uint32
     return true;
 }
 
-static const opendaw_plugin_device_panel_t device_panel = {webview_get_uri, panel_get_width};
+// the page is transparent there, see page/index.html
+static int32_t panel_get_uri(const clap_plugin_t *plugin, char *uri, uint32_t capacity) {
+    (void) plugin;
+    static const char page[] = "/index.html?panel";
+    if (capacity > 0 && uri != nullptr) {std::snprintf(uri, capacity, "%s", page);}
+    return static_cast<int32_t>(sizeof(page));
+}
+
+static const opendaw_plugin_device_panel_t device_panel = {panel_get_uri, panel_get_width};
 
 // ---- openDAW's sample slot 0: the host writes the frames into staging, commit makes them the sample ----
 
