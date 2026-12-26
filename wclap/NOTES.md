@@ -18,6 +18,7 @@ so are the saved states.
   audio has its own.
 - Both tell the host the new values after loading a state, and a value in a state that is not a number becomes the parameter's minimum. A sample rate
   that is not a number is refused.
+- Glitchfest takes an input sample that is not a number as silence. Before, a single one stayed in its history.
 - Xenon's page is transparent and made for openDAW's dark device panel. In a window it has that panel's colour behind it, or its light text
   would stand on white. The panel now loads `/index.html?panel` and stays transparent.
 

@@ -711,7 +711,8 @@ static clap_process_status glitchfest_process(const clap_plugin_t *plugin, const
             handle_event(glitchfest, header);
             next++;
         }
-        const float left = in_left[frame], right = in_right[frame];
+        // one NaN would come back from the history
+        const float left = std::isfinite(in_left[frame]) ? in_left[frame] : 0.0f, right = std::isfinite(in_right[frame]) ? in_right[frame] : 0.0f;
         if (glitchfest->history[0] == nullptr) {
             out_left[frame] = left;
             out_right[frame] = right;
