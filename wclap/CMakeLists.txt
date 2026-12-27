@@ -19,6 +19,9 @@ else()
     add_executable(plugin_module "${SRC}/plugin/${CIRCUIT_FORGE_BUNDLE}.cpp")
 endif()
 target_include_directories(plugin_module PRIVATE "${CIRCUIT_FORGE_CLAP}")
+if(CIRCUIT_FORGE_BUNDLE STREQUAL "simple-sine") # the only one without a page of its own
+    circuit_forge_page(plugin_module BUNDLE "${BUNDLE}")
+endif()
 circuit_forge_module(plugin_module BUNDLE "${BUNDLE}")
 
 if(EXISTS "${SRC}/page/index.html")

@@ -28,8 +28,8 @@ so are the saved states.
 - Glitchfest starts with empty patterns, so it passes the sound on until a block is drawn.
 - Xenon is silent until a sample is loaded. For the automatic check there is `xenon-check-state.bin`: the state of a new Xenon with half a second of a
   110 Hz sawtooth at 8 kHz as its sample, calculated by `xenon-check-state.mjs`. No recording is in it, and it isn't in the bundle.
-- Simple Sine has no editor and doesn't save its gain with the project, as the original. It says it understands MIDI but
-  only plays CLAP notes.
+- Simple Sine: the original has no editor and doesn't save its gain. This one has `circuit-forge`'s own editor (`docs/page.md` there), which also
+  saves the gain with the project. It says it understands MIDI but only plays CLAP notes.
 - A state of Xenon that ends too early is refused, but the parameters before its end are already loaded.
 - A reset by the host clears Glitchfest's buffers (20 s of history, 4 s for Throw) on the audio thread: about 9 MB at 48 kHz, 37 MB at 192 kHz. The
   original does the same. How long that takes was not measured.
